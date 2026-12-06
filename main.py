@@ -29,6 +29,8 @@ def validate(text):
         raise SystemExit("entry must be 1-280 characters, got %d" % len(text))
     if not text.strip():
         raise SystemExit("entry must not be only whitespace")
+    if text != text.strip():
+        raise SystemExit("entry must not start or end with whitespace")
     if "\n" in text or "\r" in text:
         raise SystemExit("entry must be a single line")
     if any(ord(char) < 32 for char in text):
